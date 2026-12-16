@@ -3,12 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>template</title>
+    <title>Kryds og bolle</title>
     <link rel="shortcut icon" href="assets/img/download.jpg" type="image/x-icon">
     <link rel="stylesheet" href="assets/css/site.css">
-    <script src="assets/java/side.js" defer></script>
+    <script type="module" src="assets/java/controller/GameController.js"></script>
 </head>
 <body>
-
+    <main class="game">
+        <h1>Kryds og bolle</h1>
+        <p class="game__intro">Du spiller X mod computeren, som spiller O.</p>
+        <p class="game__status" id="game-status" aria-live="polite">Din tur (X)</p>
+        <div class="game__board" id="game-board" role="group">
+            <button class="game__cell" type="button" data-index="0"></button>
+            <button class="game__cell" type="button" data-index="1"></button>
+            <button class="game__cell" type="button" data-index="2"></button>
+            <button class="game__cell" type="button" data-index="3"></button>
+            <button class="game__cell" type="button" data-index="4"></button>
+            <button class="game__cell" type="button" data-index="5"></button>
+            <button class="game__cell" type="button" data-index="6"></button>
+            <button class="game__cell" type="button" data-index="7"></button>
+            <button class="game__cell" type="button" data-index="8"></button>
+        </div>
+        <button class="game__restart" id="restart-button" type="button">Start forfra</button>
+    </main>
 </body>
 </html>
