@@ -7,23 +7,27 @@
     <link rel="shortcut icon" href="assets/img/download.jpg" type="image/x-icon">
     <link rel="stylesheet" href="assets/css/site.css">
     <script type="module" src="assets/java/controller/GameController.js"></script>
+    <script src="/socket.io/socket.io.js"></script>
 </head>
 <body>
     <main class="game">
-        <h1>Kryds og bolle</h1>
-        <p class="game__intro">Du spiller X mod computeren, som spiller O.</p>
-        <p class="game__status" id="game-status" aria-live="polite">Din tur (X)</p>
-        <div class="game__board" id="game-board" role="group">
-            <button class="game__cell" type="button" data-index="0"></button>
-            <button class="game__cell" type="button" data-index="1"></button>
-            <button class="game__cell" type="button" data-index="2"></button>
-            <button class="game__cell" type="button" data-index="3"></button>
-            <button class="game__cell" type="button" data-index="4"></button>
-            <button class="game__cell" type="button" data-index="5"></button>
-            <button class="game__cell" type="button" data-index="6"></button>
-            <button class="game__cell" type="button" data-index="7"></button>
-            <button class="game__cell" type="button" data-index="8"></button>
-        </div>
+       <h1>Kryds og bolle</h1>
+<p class="game__intro">Spil Kryds og bolle med en ven online.</p>
+
+<div class="game__lobby">
+    <button id="create-room-button" type="button">Opret et rum</button>
+
+    <form id="join-room-form">
+        <label for="room-code">Indtast din vens rumkode</label>
+        <input id="room-code" name="roomCode" type="text" maxlength="6" autocomplete="off">
+        <button type="submit">Tilslut til rum</button>
+    </form>
+
+    <p id="room-message" aria-live="polite"></p>
+</div>
+
+<p class="game__status" id="game-status" aria-live="polite">Opret eller tilslut dig et spil.</p>
+        <div class="game__board" id="game-board" role="group"></div>
         <button class="game__restart" id="restart-button" type="button">Start forfra</button>
     </main>
 </body>
